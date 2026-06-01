@@ -1,0 +1,26 @@
+erDiagram
+    ENTREES ||--o{ PURCHASES : ""
+    VEGETABLES ||--o{ PURCHASES : ""
+    SIDES ||--o{ PURCHASES : ""
+
+    ENTREES {
+        int id PK
+        string name
+        float price
+    }
+    VEGETABLES {
+        int id PK
+        string type
+        float price
+    }
+    SIDES {
+        int id PK
+        string title
+        float price
+    }
+    PURCHASES {
+        int id PK
+        int entreeId FK
+        int vegetableId FK
+        int sideDishId FK
+    }

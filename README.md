@@ -18,17 +18,17 @@
 1. All 10 base dishes should be displayed as radio input options.
 1. All 9 vegetables should be displayed as radio input options.
 1. All 6 side dishes should be displayed as radio input options.
-1. All previously purchases meals should be displayed below the meal options. Each purchase should display the primary key and the total cost of the purcahsed meal.
+1. All previously purchases meals should be displayed below the meal options. Each purchase should display the primary key and the total cost of the purchased meal.
 
 ### State Management
 
 1. When the user selects an item in any of the three columns, the choice should be stored as transient state.
 1. When a user makes a choice for all three kinds of food, and then clicks the "Purchase Combo" button, a new sales object should be...
-    1. Stored as permanent state in your local API.
-    1. Represented as HTML below the **Monthly Sales** header in the following format **_exactly_**. Your output will not have zeroes, but the actual amount.
-        ```html
-        Receipt #1 = $00.00
-        ```
+   1. Stored as permanent state in your local API.
+   1. Represented as HTML below the **Monthly Sales** header in the following format **_exactly_**. Your output will not have zeroes, but the actual amount.
+      ```html
+      Receipt #1 = $00.00
+      ```
    1. The user's choices should be cleared from transient state once the purchase is made.
 
 ## Design
@@ -57,9 +57,15 @@ sequenceDiagram
 
 1. Should transient state be represented in a database diagram? Why, or why not?
    > Your answer here
-2. In the **FoodTruck** module, you are **await**ing the invocataion of all of the component functions _(e.g. sales, veggie options, etc.)_. Why must you use the `await` keyword there? Explain what happens if you remove it.
-   > Your answer here
+   > No. Transient state is a temporary application state. There no stored data.
+2. In the **FoodTruck** module, you are **await**ing the invocation of all of the component functions _(e.g. sales, veggie options, etc.)_. Why must you use the `await` keyword there? Explain what happens if you remove it.
+
+   > Your answer here. Because the functions are Async that return a promise. Await pauses the function until the promise resolves. If you remove await it will be rendering the promise instead of the html.
+
 3. When the user is making choices by selecting radio buttons, explain how that data is retained so that the **Purchase Combo** button works correctly.
+   The info (selection from the buttons)is stored in a object created by the transient state module. The purchase combo reads it.
+
    > Your answer here
+
 4. You used the `map()` array method in the self assessment _(at least, you should have since it is a learning objective)_. Explain why that function is helpful as a replacement for a `for..of` loop.
-   > Your answer here
+   > Your answer here. Its more efficient. It returns a brand new array in a single expression of the results. Turning data objects into strings.
