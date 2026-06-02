@@ -136,6 +136,42 @@
       "vegetableId": 1,
       "sideDishId": 1,
       "id": 1
+    },
+    {
+      "entreeId": 1,
+      "vegetableId": 1,
+      "sideDishId": 0,
+      "id": 2
+    },
+    {
+      "entreeId": 0,
+      "vegetableId": 0,
+      "sideDishId": 0,
+      "id": 3
+    },
+    {
+      "entreeId": 0,
+      "vegetableId": 0,
+      "sideDishId": 1,
+      "id": 4
+    },
+    {
+      "entreeId": 1,
+      "vegetableId": 1,
+      "sideDishId": 0,
+      "id": 5
+    },
+    {
+      "entreeId": 0,
+      "vegetableId": 0,
+      "sideDishId": 1,
+      "id": 6
+    },
+    {
+      "entreeId": 1,
+      "vegetableId": 9,
+      "sideDishId": 0,
+      "id": 7
     }
   ]
 }

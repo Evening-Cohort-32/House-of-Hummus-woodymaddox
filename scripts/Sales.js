@@ -24,7 +24,10 @@ export const Sales = async () => {
       const vegetable = vegetables.find((v) => v.id === purchase.vegetableId);
       const side = sides.find((s) => s.id === purchase.sideDishId);
 
-      const total = entree.price + vegetable.price + side.price;
+      //
+      const total =
+        (entree?.price ?? 0) + (vegetable?.price ?? 0) + (side?.price ?? 0);
+      // const total = entree.price + vegetable.price + side.price;
 
       // toFixed(2) forces two decimals so 8 shows as 8.00.
       return `<div>Receipt #${purchase.id} = $${total.toFixed(2)}</div>`;
