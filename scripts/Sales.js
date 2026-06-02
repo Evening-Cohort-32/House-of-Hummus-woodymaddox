@@ -25,6 +25,8 @@ export const Sales = async () => {
       const side = sides.find((s) => s.id === purchase.sideDishId);
 
       //
+      // side?.price -> if the item is missing, gives undefined instead of crashing.
+      // ?? 0 -> turns that undefined into 0, so a missing slot just adds $0.
       const total =
         (entree?.price ?? 0) + (vegetable?.price ?? 0) + (side?.price ?? 0);
       // const total = entree.price + vegetable.price + side.price;
